@@ -84,7 +84,7 @@ ul.task-list li input[type="checkbox"] {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="index.html">
+    <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Movement &amp; Mood</span>
     </a>
   </div>
@@ -95,11 +95,19 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="index.html"> 
+    <a class="nav-link" href="./index.html"> 
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="methods.html" aria-current="page"> 
+    <a class="nav-link" href="./story.html"> 
+<span class="menu-text">Story</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./interactive.html"> 
+<span class="menu-text">Interactive plot</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./methods.html" aria-current="page"> 
 <span class="menu-text">Data &amp; methods</span></a>
   </li>  
 </ul>
@@ -118,9 +126,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="methods.html#data-source" id="toc-data-source" class="nav-link active" data-scroll-target="#data-source">Data source</a></li>
-  <li><a href="methods.html#measures" id="toc-measures" class="nav-link" data-scroll-target="#measures">Measures</a></li>
-  <li><a href="methods.html#important-limitations" id="toc-important-limitations" class="nav-link" data-scroll-target="#important-limitations">Important limitations</a></li>
+  <li><a href="#data-source" id="toc-data-source" class="nav-link active" data-scroll-target="#data-source">Data source</a></li>
+  <li><a href="#measures" id="toc-measures" class="nav-link" data-scroll-target="#measures">Measures</a></li>
+  <li><a href="#important-limitations" id="toc-important-limitations" class="nav-link" data-scroll-target="#important-limitations">Important limitations</a></li>
   </ul>
 </nav>
     </div>
@@ -155,7 +163,13 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DPQ_J.htm">Depression Screener (DPQ_J)</a></li>
 <li><a href="https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.htm">Demographics (DEMO_J)</a></li>
 </ul>
-<p>The source files used for this reproducible site are included in the <a href="https://krice30-eng.github.io/milestone-5/data/"><code>data/</code></a> folder. Respondents are linked across files using the NHANES sequence number (<code>SEQN</code>).</p>
+<p>The source files used for this reproducible site are included in the <a href="data/"><code>data/</code></a> folder and can be downloaded directly:</p>
+<ul>
+<li><a href="data/DEMO_J.XPT">DEMO_J.XPT</a> — demographics</li>
+<li><a href="data/PAQ_J.XPT">PAQ_J.XPT</a> — physical activity questionnaire</li>
+<li><a href="data/DPQ_J.XPT">DPQ_J.XPT</a> — depression screener</li>
+</ul>
+<p>Respondents are linked across files using the NHANES sequence number (<code>SEQN</code>). See the <a href="story.html">Story</a> for a plain-language explanation of how the measures fit together, or use the <a href="interactive.html">interactive plot</a> to inspect individual complete responses.</p>
 </section>
 <section id="measures" class="level2">
 <h2 class="anchored" data-anchor-id="measures">Measures</h2>
