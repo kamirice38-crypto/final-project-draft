@@ -1,0 +1,108 @@
+---
+title: "Explore Activity and Depressive Symptoms"
+format:
+  html:
+    toc: true
+    code-fold: true
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(dplyr)
+library(ggplot2)
+library(haven)
+library(plotly)
+
+demo <- read_xpt("data/DEMO_J.XPT")
+activity <- read_xpt("data/PAQ_J.XPT")
+depression <- read_xpt("data/DPQ_J.XPT")
+
+phq_items <- paste0("DPQ", sprintf("%03d", seq(10, 90, by = 10)))
+
+minutes_per_week <- function(answer, days, minutes) {
+  answer <- as.numeric(answer)
+  days <- as.numeric(days)
+  minutes <- as.numeric(minutes)
+
+  answer[answer %in% c(7, 9)] <- NA_real_
+  days[days %in% c(77, 99)] <- NA_real_
+  minutes[minutes %in% c(7777, 9999)] <- NA_real_
+
+  case_when(
+    answer == 2 ~ 0,
+    answer == 1 & !is.na(days) & !is.na(minutes) & minutes <= 1440 ~ days * minutes,
+    TRUE ~ NA_real_
+  )
+}
+
+plot_data <- demo |>
+  inner_join(activity, by = "SEQN") |>
+  inner_join(depression, by = "SEQN") |>
+  filter(RIDAGEYR >= 18) |>
+  mutate(
+    across(all_of(phq_items), \(x) {
+      x <- as.numeric(x)
+      replace(x, x %in% c(7, 9), NA_real_)
+    }),
+    phq9 = rowSums(across(all_of(phq_items)), na.rm = FALSE),
+    vigorous_minutes = minutes_per_week(PAQ650, PAQ655, PAD660),
+    moderate_minutes = minutes_per_week(PAQ665, PAQ670, PAD675),
+    recreational_mvpa = vigorous_minutes + moderate_minutes,
+    sex = factor(RIAGENDR, levels = c(1, 2), labels = c("Male", "Female"))
+  ) |>
+  filter(complete.cases(phq9, recreational_mvpa, sex))
+```
+
+## Explore the relationship
+
+Hover over a point to see its recreational activity and PHQ-9 score. Use the legend
+to show or hide male and female respondents.
+
+```{r}
+#| label: fig-interactive-activity-symptoms
+#| fig-width: 10
+#| fig-height: 6
+
+interactive_plot <- ggplot(
+  plot_data,
+  aes(
+    x = recreational_mvpa,
+    y = phq9,
+    color = sex,
+    text = paste0(
+      "Recreational activity: ", recreational_mvpa,
+      " minutes/week<br>PHQ-9 score: ", phq9,
+      "<br>Sex: ", sex
+    )
+  )
+) +
+  geom_point(alpha = 0.35, size = 1.1) +
+  geom_smooth(method = "loess", formula = y ~ x, se = FALSE, linewidth = 1) +
+  scale_x_continuous(
+    trans = "sqrt",
+    breaks = c(0, 30, 60, 150, 300, 600, 1200, 2400)
+  ) +
+  scale_y_continuous(breaks = seq(0, 27, by = 3), limits = c(0, 27)) +
+  scale_color_manual(
+    values = c("Male" = "#007C91", "Female" = "#B34E7A")
+  ) +
+  labs(
+    x = "Moderate + vigorous recreational activity (minutes per week)",
+    y = "PHQ-9 depressive-symptom score",
+    color = "Sex",
+    title = "Weekly recreational activity and depressive-symptom scores"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.minor = element_blank())
+
+ggplotly(interactive_plot, tooltip = "text") |>
+  layout(
+    legend = list(orientation = "h", x = 0, y = 1.08)
+  )
+```
+
+This plot uses `r format(nrow(plot_data), big.mark = ",")` complete adult
+responses from NHANES 2017--2018. It is exploratory and unweighted, so it does
+not establish that activity causes changes in depressive symptoms.
