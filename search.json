@@ -1,5 +1,26 @@
 [
   {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "This project explores how recreational physical activity and depressive symptom scores appear together in public 2017–2018 NHANES survey data."
+  },
+  {
+    "objectID": "about.html#project-author",
+    "href": "about.html#project-author",
+    "title": "About",
+    "section": "Project author",
+    "text": "Project author\n\nName: Kamilliah Rice\nEmail: k.rice30@ncf.edu\nGitHub: kamirice38-crypto"
+  },
+  {
+    "objectID": "about.html#project-and-school",
+    "href": "about.html#project-and-school",
+    "title": "About",
+    "section": "Project and school",
+    "text": "Project and school\n\nFinal project repository: kamirice38-crypto/final-project-draft\nNew College of Florida: ncf.edu\n\nFor the plain-language interpretation, visit the Story or Story 2. The interactive plot lets you inspect individual responses, while Data & methods documents the data and analysis choices."
+  },
+  {
     "objectID": "story.html",
     "href": "story.html",
     "title": "The Story Behind the Numbers",
@@ -25,7 +46,7 @@
     "href": "story.html#where-the-data-come-from",
     "title": "The Story Behind the Numbers",
     "section": "Where the data come from",
-    "text": "Where the data come from\nThe analysis joins three public NHANES files using each respondent’s sequence number. You can download the exact source files used in this project:\n\nDemographics (DEMO_J.XPT): age and the sex category used for the chart panels.\nPhysical Activity Questionnaire (PAQ_J.XPT): answers used to estimate moderate and vigorous recreational activity.\nDepression Screener (DPQ_J.XPT): nine answers added to calculate the PHQ-9 score.\n\nThe interactive plot lets you hover over a point to see its values and use the legend to show or hide sex categories. Visit Data & methods for the survey documentation, scoring details, and full limitations."
+    "text": "Where the data come from\nThe analysis joins three public NHANES files using each respondent’s sequence number. You can download the exact source files used in this project:\n\nDemographics (DEMO_J.XPT): age and the sex category used for the chart panels.\nPhysical Activity Questionnaire (PAQ_J.XPT): answers used to estimate moderate and vigorous recreational activity.\nDepression Screener (DPQ_J.XPT): nine answers added to calculate the PHQ-9 score.\n\nThe interactive plot lets you hover over a point to see its values and use the legend to show or hide sex categories. Visit Data & methods for the survey documentation, scoring details, and full limitations. Story 2 takes another look at the distribution by comparing the share of respondents with PHQ-9 scores of 10 or higher across activity groups."
   },
   {
     "objectID": "story.html#what-we-shouldand-should-notconclude",
@@ -95,14 +116,14 @@
     "href": "index.html#activity-and-symptom-scores",
     "title": "Physical Activity & Depressive Symptoms",
     "section": "Activity and symptom scores",
-    "text": "Activity and symptom scores\nThe x-axis uses a square-root scale to make both zero and high activity values visible. Vertical jitter separates overlapping scores; it does not change the underlying scores. PHQ-9 scores range from 0 to 27, with higher scores indicating more frequent depressive symptoms during the questionnaire’s reference period.\n\n\nCode\nggplot(plot_data, aes(x = recreational_mvpa, y = phq9, color = sex)) +\n  geom_point(\n    alpha = 0.18,\n    size = 0.9,\n    position = position_jitter(width = 0, height = 0.12)\n  ) +\n  geom_smooth(method = \"loess\", formula = y ~ x, se = TRUE, linewidth = 1.1) +\n  facet_wrap(vars(sex), ncol = 1) +\n  scale_x_continuous(\n    trans = \"sqrt\",\n    breaks = c(0, 30, 60, 150, 300, 600, 1200, 2400),\n    labels = scales::label_number()\n  ) +\n  scale_y_continuous(breaks = seq(0, 27, by = 3), limits = c(0, 27)) +\n  scale_color_manual(values = c(\"Male\" = \"#007C91\", \"Female\" = \"#B34E7A\")) +\n  labs(\n    x = \"Moderate + vigorous recreational activity (minutes per week)\",\n    y = \"PHQ-9 depressive-symptom score\",\n    color = \"NHANES sex category\",\n    caption = \"Activity includes recreation only; work and transportation activity are not included.\"\n  ) +\n  theme_minimal(base_size = 12) +\n  theme(\n    legend.position = \"none\",\n    strip.text = element_text(face = \"bold\", size = 12),\n    panel.grid.minor = element_blank(),\n    plot.caption = element_text(hjust = 0)\n  )\n\n\nWarning: Removed 875 rows containing missing values or values outside the scale range\n(`geom_point()`).\n\n\n\n\n\n\n\n\nFigure 1: Each point is a complete adult NHANES response. Smooth curves are descriptive; they do not establish cause and effect."
+    "text": "Activity and symptom scores\nThe x-axis uses a square-root scale to make both zero and high activity values visible. Vertical jitter separates overlapping scores; it does not change the underlying scores. PHQ-9 scores range from 0 to 27, with higher scores indicating more frequent depressive symptoms during the questionnaire’s reference period.\n\n\nCode\nggplot(plot_data, aes(x = recreational_mvpa, y = phq9, color = sex)) +\n  geom_point(\n    alpha = 0.18,\n    size = 0.9,\n    position = position_jitter(width = 0, height = 0.12)\n  ) +\n  geom_smooth(method = \"loess\", formula = y ~ x, se = TRUE, linewidth = 1.1) +\n  facet_wrap(vars(sex), ncol = 1) +\n  scale_x_continuous(\n    trans = \"sqrt\",\n    breaks = c(0, 30, 60, 150, 300, 600, 1200, 2400),\n    labels = scales::label_number()\n  ) +\n  scale_y_continuous(breaks = seq(0, 27, by = 3), limits = c(0, 27)) +\n  scale_color_manual(values = c(\"Male\" = \"#007C91\", \"Female\" = \"#B34E7A\")) +\n  labs(\n    x = \"Moderate + vigorous recreational activity (minutes per week)\",\n    y = \"PHQ-9 depressive-symptom score\",\n    color = \"NHANES sex category\",\n    caption = \"Activity includes recreation only; work and transportation activity are not included.\"\n  ) +\n  theme_minimal(base_size = 12) +\n  theme(\n    legend.position = \"none\",\n    strip.text = element_text(face = \"bold\", size = 12),\n    panel.grid.minor = element_blank(),\n    plot.caption = element_text(hjust = 0)\n  )\n\n\nWarning: Removed 866 rows containing missing values or values outside the scale range\n(`geom_point()`).\n\n\n\n\n\n\n\n\nFigure 1: Each point is a complete adult NHANES response. Smooth curves are descriptive; they do not establish cause and effect."
   },
   {
     "objectID": "index.html#symptom-score-distributions-across-activity-groups",
     "href": "index.html#symptom-score-distributions-across-activity-groups",
     "title": "Physical Activity & Depressive Symptoms",
     "section": "Symptom-score distributions across activity groups",
-    "text": "Symptom-score distributions across activity groups\nThis second view compares the spread of scores across descriptive activity groups. The violins show the distribution shape, boxplots show the median and middle half, and faint points retain the individual observations. The 150-minute cutpoint is a plotting bin, not a claim that this leisure-only measure is equivalent to a physical-activity guideline.\n\n\nCode\nggplot(activity_groups, aes(x = activity_group, y = phq9, fill = activity_group)) +\n  geom_violin(trim = TRUE, alpha = 0.65, color = NA) +\n  geom_boxplot(width = 0.16, outlier.shape = NA, alpha = 0.75) +\n  geom_point(\n    color = \"#243746\",\n    alpha = 0.12,\n    size = 0.7,\n    position = position_jitter(width = 0.12, height = 0.12)\n  ) +\n  scale_fill_manual(values = c(\"#8CB4B8\", \"#5A9B9F\", \"#277B85\", \"#155B67\")) +\n  scale_y_continuous(breaks = seq(0, 27, by = 3), limits = c(0, 27)) +\n  labs(\n    x = \"Moderate + vigorous recreational activity per week\",\n    y = \"PHQ-9 depressive-symptom score\",\n    title = \"The score distributions overlap across activity groups\",\n    caption = \"Group sample sizes appear below each label; all plotted points are individual respondents.\"\n  ) +\n  theme_minimal(base_size = 12) +\n  theme(\n    legend.position = \"none\",\n    panel.grid.minor = element_blank(),\n    axis.text.x = element_text(face = \"bold\"),\n    plot.caption = element_text(hjust = 0)\n  )\n\n\nWarning: Removed 867 rows containing missing values or values outside the scale range\n(`geom_point()`).\n\n\n\n\n\n\n\n\nFigure 2: Individual complete responses and score distributions by weekly recreational activity group.\n\n\n\n\n\nThese are exploratory, unweighted comparisons of survey responses. Activity and mood may be related in complicated ways, and the plots cannot establish that one causes the other. See Data & methods for the source, scoring choices, and limitations.\nFor interpretation in everyday language, continue to the Story. To inspect individual points, use the interactive plot."
+    "text": "Symptom-score distributions across activity groups\nThis second view compares the spread of scores across descriptive activity groups. The violins show the distribution shape, boxplots show the median and middle half, and faint points retain the individual observations. The 150-minute cutpoint is a plotting bin, not a claim that this leisure-only measure is equivalent to a physical-activity guideline.\n\n\nCode\nggplot(activity_groups, aes(x = activity_group, y = phq9, fill = activity_group)) +\n  geom_violin(trim = TRUE, alpha = 0.65, color = NA) +\n  geom_boxplot(width = 0.16, outlier.shape = NA, alpha = 0.75) +\n  geom_point(\n    color = \"#243746\",\n    alpha = 0.12,\n    size = 0.7,\n    position = position_jitter(width = 0.12, height = 0.12)\n  ) +\n  scale_fill_manual(values = c(\"#8CB4B8\", \"#5A9B9F\", \"#277B85\", \"#155B67\")) +\n  scale_y_continuous(breaks = seq(0, 27, by = 3), limits = c(0, 27)) +\n  labs(\n    x = \"Moderate + vigorous recreational activity per week\",\n    y = \"PHQ-9 depressive-symptom score\",\n    title = \"The score distributions overlap across activity groups\",\n    caption = \"Group sample sizes appear below each label; all plotted points are individual respondents.\"\n  ) +\n  theme_minimal(base_size = 12) +\n  theme(\n    legend.position = \"none\",\n    panel.grid.minor = element_blank(),\n    axis.text.x = element_text(face = \"bold\"),\n    plot.caption = element_text(hjust = 0)\n  )\n\n\nWarning: Removed 864 rows containing missing values or values outside the scale range\n(`geom_point()`).\n\n\n\n\n\n\n\n\nFigure 2: Individual complete responses and score distributions by weekly recreational activity group.\n\n\n\n\n\nThese are exploratory, unweighted comparisons of survey responses. Activity and mood may be related in complicated ways, and the plots cannot establish that one causes the other. See Data & methods for the source, scoring choices, and limitations.\nFor interpretation in everyday language, continue to the Story. To inspect individual points, use the interactive plot."
   },
   {
     "objectID": "interactive.html",
@@ -117,5 +138,33 @@
     "title": "Explore Activity and Depressive Symptoms",
     "section": "",
     "text": "This view gives you a closer look at the same adult survey responses shown in the homepage charts. Hover over a point to see its recreational activity, PHQ-9 score, and the NHANES sex category. Use the legend to show or hide either group.\nThe horizontal axis is square-root scaled so zero and high activity values can both be seen. Read the smooth lines as broad descriptions of the data, not as predictions for an individual.\n\n\nCode\ninteractive_plot &lt;- ggplot(\n  plot_data,\n  aes(\n    x = recreational_mvpa,\n    y = phq9,\n    color = sex,\n    text = paste0(\n      \"Recreational activity: \", recreational_mvpa,\n      \" minutes/week&lt;br&gt;PHQ-9 score: \", phq9,\n      \"&lt;br&gt;Sex: \", sex\n    )\n  )\n) +\n  geom_point(alpha = 0.35, size = 1.1) +\n  geom_smooth(method = \"loess\", formula = y ~ x, se = FALSE, linewidth = 1) +\n  scale_x_continuous(\n    trans = \"sqrt\",\n    breaks = c(0, 30, 60, 150, 300, 600, 1200, 2400)\n  ) +\n  scale_y_continuous(breaks = seq(0, 27, by = 3), limits = c(0, 27)) +\n  scale_color_manual(\n    values = c(\"Male\" = \"#007C91\", \"Female\" = \"#B34E7A\")\n  ) +\n  labs(\n    x = \"Moderate + vigorous recreational activity (minutes per week)\",\n    y = \"PHQ-9 depressive-symptom score\",\n    color = \"Sex\",\n    title = \"Weekly recreational activity and depressive-symptom scores\"\n  ) +\n  theme_minimal(base_size = 12) +\n  theme(panel.grid.minor = element_blank())\n\nggplotly(interactive_plot, tooltip = \"text\") |&gt;\n  layout(\n    legend = list(orientation = \"h\", x = 0, y = 1.08)\n  )\n\n\n\n\n\n\n\n\nFigure 1\n\n\n\n\nThis plot uses 5,060 complete adult responses from NHANES 2017–2018. It is exploratory and unweighted, so it does not establish that activity causes changes in depressive symptoms.\nFor the main takeaways and an explanation of the score distributions, read the Story. For the scoring rules, downloadable source files, and study limitations, see Data & methods."
+  },
+  {
+    "objectID": "story-2.html",
+    "href": "story-2.html",
+    "title": "A Second Story: Look Beyond the Average",
+    "section": "",
+    "text": "The first Story compares the overall patterns and medians. This page asks a different question: what do we notice when we look beyond the middle of each group?\nIn this sample, 314 of 2647 respondents reporting no recreational activity had a PHQ-9 score of 10 or higher (12%). In the group reporting 300 or more minutes per week, 51 of 924 respondents had a score in that range (6%).\nThat comparison adds detail to the medians, but it does not explain why the groups differ. The score distributions overlap, and people in every group can have a range of experiences. These data cannot tell us whether activity changed anyone’s symptoms."
+  },
+  {
+    "objectID": "story-2.html#a-different-way-to-read-the-results",
+    "href": "story-2.html#a-different-way-to-read-the-results",
+    "title": "A Second Story: Look Beyond the Average",
+    "section": "",
+    "text": "The first Story compares the overall patterns and medians. This page asks a different question: what do we notice when we look beyond the middle of each group?\nIn this sample, 314 of 2647 respondents reporting no recreational activity had a PHQ-9 score of 10 or higher (12%). In the group reporting 300 or more minutes per week, 51 of 924 respondents had a score in that range (6%).\nThat comparison adds detail to the medians, but it does not explain why the groups differ. The score distributions overlap, and people in every group can have a range of experiences. These data cannot tell us whether activity changed anyone’s symptoms."
+  },
+  {
+    "objectID": "story-2.html#why-show-counts-and-percentages",
+    "href": "story-2.html#why-show-counts-and-percentages",
+    "title": "A Second Story: Look Beyond the Average",
+    "section": "Why show counts and percentages?",
+    "text": "Why show counts and percentages?\nThe activity groups are different sizes. Counts show how many respondents are represented; percentages make it easier to compare groups of unequal size. The table also includes the median score so the higher-score share can be read alongside the rest of each distribution.\n\n\n\n\n\n\n\n\n\n\nRecreational activity per week\nRespondents\nPHQ-9 score 10+\nShare with score 10+\nMedian PHQ-9\n\n\n\n\n0 minutes\n2647\n314\n12%\n2\n\n\n1–149 minutes\n819\n51\n6%\n1\n\n\n150–299 minutes\n670\n42\n6%\n1\n\n\n300+ minutes\n924\n51\n6%\n1\n\n\n\nA PHQ-9 score of 10 or higher is a useful descriptive threshold for this comparison, not a diagnosis. The PHQ-9 is a screening questionnaire, and this analysis does not assess an individual’s mental health."
+  },
+  {
+    "objectID": "story-2.html#how-this-connects-to-the-charts",
+    "href": "story-2.html#how-this-connects-to-the-charts",
+    "title": "A Second Story: Look Beyond the Average",
+    "section": "How this connects to the charts",
+    "text": "How this connects to the charts\nThe group distribution chart shows the spread visually: the box marks the middle half, the line marks the median, and the points represent individuals. The interactive plot lets you inspect activity and symptom values for individual complete responses.\nThe data are observational, unweighted, and limited to recreational activity. Other factors—such as age, health, work, or access to recreation—could help explain differences between groups. Read Data & methods for the scoring details and limitations, or return to the first Story for the broader interpretation."
   }
 ]
